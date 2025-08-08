@@ -1,0 +1,203 @@
+/* ---------- Reset y base ---------- */
+:root{
+    --verde: #2e8b57;
+    --gris: #6b6b6b;
+    --azul: #0b78d1;
+    --amarillo: #ffd54f;
+    --celeste-claro: #e6f4fa;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background-color: #f4f4f4; /* fondo general gris claro */
+    color: #222;
+    line-height: 1.45;
+    -webkit-font-smoothing:antialiased;
+}
+
+/* ---------- Encabezado ---------- */
+.site-header {
+    background-color: var(--verde);
+    color: #fff;
+    text-align: center;
+    padding: 1rem 0.8rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+.site-header h1 { margin: 0; font-size: 1.6rem; }
+.site-header h2 { margin: 0.25rem 0 0; font-size: 1rem; font-weight: 400; }
+
+/* ---------- Navegación ---------- */
+.site-nav {
+    background-color: var(--gris);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.site-nav ul {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 0.25rem;
+    list-style: none;
+}
+.site-nav a {
+    display: block;
+    padding: 0.8rem 1rem;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 4px;
+}
+.site-nav a:hover, .site-nav a.active {
+    background-color: var(--amarillo);
+    color: #111;
+}
+
+/* Submenú */
+.submenu { position: relative; }
+.submenu-items {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    display: none;
+    min-width: 160px;
+    list-style: none;
+    margin: 0;
+    padding: 0.25rem 0;
+    border-radius: 6px;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+    background-color: var(--azul);
+    z-index: 50;
+}
+.submenu-items li a {
+    display: block;
+    padding: 0.6rem 1rem;
+    color: white;
+}
+.submenu-items li a:hover { background-color: rgba(255,255,255,0.08); }
+
+/* .open permitida por JS para mostrar el submenu en clicks móviles */
+.submenu .open { display: block; }
+
+/* ---------- Contenedor central (celeste claro) ---------- */
+.container {
+    max-width: 1000px;
+    margin: 1.2rem auto;
+    padding: 1.6rem;
+    background-color: var(--celeste-claro); /* <-- aquí está el celeste claro apenas en el área de contenido */
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+/* Paneles/secciones dentro del contenedor */
+.panel {
+    margin-bottom: 1.2rem;
+    padding: 0.8rem 0.6rem;
+    /* fondo transparente para que se note el celeste del container */
+}
+.panel h2 { margin-top: 0; color: #0b3b3b; }
+.panel p { margin: 0.5rem 0; }
+
+/* Imágenes responsivas */
+.responsive-img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0.6rem 0;
+    border-radius: 6px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+/* Listas y tablas */
+.demo-list { margin-left: 1.1rem; }
+.demo-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.6rem 0;
+}
+.demo-table th, .demo-table td {
+    border: 1px solid #cfcfcf;
+    padding: 0.5rem;
+    text-align: left;
+}
+.demo-table thead th {
+    background-color: rgba(11,120,209,0.12);
+}
+
+/* Pre y código */
+pre { background: #222; color: #eee; padding: 0.6rem; border-radius: 6px; overflow:auto; }
+
+/* Formularios */
+form {
+    display: grid;
+    gap: 0.45rem;
+    margin-top: 0.4rem;
+}
+input[type="text"], input[type="email"], textarea {
+    padding: 0.55rem;
+    border: 1px solid #c9c9c9;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+.small-btn, .submit-btn {
+    margin-top: 0.4rem;
+    padding: 0.45rem 0.8rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.small-btn { background-color: var(--azul); color: white; }
+.submit-btn { background-color: var(--verde); color: white; }
+
+/* Errores y mensajes */
+.field-error { display:block; color: #b00020; font-size: 0.85rem; min-height: 1.2rem; }
+.form-message { margin-top: 0.5rem; font-weight: 600; color: #075; }
+
+/* Panel dinámico */
+.dynamic-panel {
+    margin-top: 0.6rem;
+    padding: 0.6rem;
+    border-radius: 6px;
+    background: white;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.45s ease, opacity 0.35s ease;
+    opacity: 0;
+}
+.dynamic-panel.open {
+    max-height: 400px; /* suficiente para el contenido */
+    opacity: 1;
+}
+
+/* Demo box alterno (toggleTheme) */
+.demo-box {
+    padding: 0.8rem;
+    border-radius: 8px;
+    background: white;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+}
+.demo-box.alt {
+    background: linear-gradient(135deg, rgba(11,120,209,0.12), rgba(46,139,87,0.06));
+    color: #022;
+}
+
+/* Footer */
+.site-footer {
+    text-align: center;
+    padding: 0.9rem;
+    margin-top: 1rem;
+    background-color: var(--gris);
+    color: white;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+}
+
+/* Responsive: menú vertical en pantallas pequeñas */
+@media (max-width: 720px) {
+    .site-nav ul { flex-wrap: wrap; gap: 0; justify-content: flex-start; padding: 0 0.5rem; }
+    .site-nav a { padding: 0.65rem; }
+    .submenu-items { position: static; width: 100%; box-shadow: none; border-radius: 0; }
+    .container { margin: 0.6rem; padding: 1rem; }
+}

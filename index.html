@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Guía HTML, CSS y JavaScript</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+    <h1>Aprendiendo HTML, CSS y JavaScript</h1>
+    <h2>Guía práctica con ejemplos y validaciones</h2>
+</header>
+
+<nav id="menu" class="site-nav">
+    <ul>
+        <li><a href="#html" class="nav-link">HTML</a></li>
+        <li><a href="#css" class="nav-link">CSS</a></li>
+        <li><a href="#javascript" class="nav-link">JavaScript</a></li>
+        <li class="submenu">
+            <a href="#" class="submenu-toggle">Ejemplos ▼</a>
+            <ul class="submenu-items">
+                <li><a href="#imagenes" class="nav-link">Imágenes</a></li>
+                <li><a href="#listas" class="nav-link">Listas</a></li>
+                <li><a href="#tabla" class="nav-link">Tablas</a></li>
+            </ul>
+        </li>
+    </ul>
+</nav>
+
+<!-- Contenedor central (celeste claro) donde está todo el contenido -->
+<main class="container">
+    <!-- SECCIÓN HTML -->
+    <section id="html" class="panel">
+        <h2>¿Qué es HTML?</h2>
+        <p>HTML (HyperText Markup Language) es el lenguaje de marcado que define la estructura del contenido en la web. Se compone de etiquetas que envuelven texto y otros elementos.</p>
+        <p>Ejemplo básico:</p>
+        <pre><code>&lt;h1&gt;Título principal&lt;/h1&gt;
+&lt;p&gt;Un párrafo con <strong>negrita</strong> y <em>cursiva</em>.&lt;/p&gt;</code></pre>
+
+        <h3 id="imagenes">Ejemplo de imagen</h3>
+        <img src="imagen.webp" alt="Imagen de ejemplo" class="responsive-img">
+        <p>La etiqueta <code>&lt;img&gt;</code> requiere el atributo <code>src</code> (ruta) y es recomendable indicar <code>alt</code>.</p>
+
+        <h3 id="listas">Ejemplo de listas</h3>
+        <p>Listas no ordenadas:</p>
+        <ul class="demo-list">
+            <li>Elemento A</li>
+            <li>Elemento B</li>
+            <li>Elemento C</li>
+        </ul>
+        <p>Listas ordenadas:</p>
+        <ol>
+            <li>Paso 1</li>
+            <li>Paso 2</li>
+            <li>Paso 3</li>
+        </ol>
+
+        <h3 id="tabla">Ejemplo de tabla</h3>
+        <p>Tablas organizan datos en filas y columnas:</p>
+        <table class="demo-table">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Edad</th>
+                    <th>Curso</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Ana</td>
+                    <td>20</td>
+                    <td>Informática</td>
+                </tr>
+                <tr>
+                    <td>Juan</td>
+                    <td>25</td>
+                    <td>Diseño</td>
+                </tr>
+                <tr>
+                    <td>María</td>
+                    <td>22</td>
+                    <td>Higiene</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>Más texto de relleno para que se vea la sección más completa. Aquí se puede explicar la semántica de etiquetas como &lt;header&gt;, &lt;nav&gt;, &lt;main&gt;, &lt;section&gt; y &lt;footer&gt;.</p>
+    </section>
+
+    <!-- SECCIÓN CSS -->
+    <section id="css" class="panel">
+        <h2>¿Qué es CSS?</h2>
+        <p>CSS (Cascading Style Sheets) se usa para controlar la presentación visual: colores, tipografías, márgenes y diseños.</p>
+        <p>Ejemplo: podemos cambiar el color de un título o centrar un bloque en pantalla.</p>
+
+        <h3>Demo de estilos (cambia el estilo con el botón)</h3>
+        <div class="demo-box" id="demoBox">
+            <p>Este cuadro muestra cómo afectan las reglas de CSS: tipografía, espaciado y color.</p>
+            <p>Prueba a cambiar el estilo con el botón debajo.</p>
+            <button id="toggleTheme" class="small-btn">Cambiar apariencia</button>
+        </div>
+
+        <p>CSS también permite diseñar sitios responsivos con <code>@media</code> y usar sistemas de rejilla como <code>flexbox</code> y <code>grid</code>.</p>
+        <p>Más texto de ejemplo: con CSS podemos aplicar paletas de color (verde, gris, azul, amarillo), sombras y transiciones para obtener interfaces agradables.</p>
+    </section>
+
+    <!-- SECCIÓN JAVASCRIPT -->
+    <section id="javascript" class="panel">
+        <h2>¿Qué es JavaScript?</h2>
+        <p>JavaScript añade interactividad: menús desplegables, animaciones, validaciones y cambios en la página sin recargar.</p>
+
+        <h3>Formulario con validación</h3>
+        <form id="miFormulario" novalidate>
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+            <span class="field-error" data-for="nombre" aria-live="polite"></span>
+
+            <label for="email">Correo electrónico</label>
+            <input type="email" id="email" name="email" placeholder="ejemplo@dominio.com" required>
+            <span class="field-error" data-for="email" aria-live="polite"></span>
+
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="4" placeholder="Escribe un mensaje (opcional)"></textarea>
+            <span class="field-error" data-for="mensaje" aria-live="polite"></span>
+
+            <button type="submit" class="submit-btn">Enviar formulario</button>
+            <div id="formMessage" role="status" aria-live="polite" class="form-message"></div>
+        </form>
+
+        <h3>Efecto dinámico</h3>
+        <p>Pulsa el botón para mostrar/ocultar un panel con animación (ejemplo de DOM + transiciones):</p>
+        <button id="togglePanel" class="small-btn">Mostrar / Ocultar panel</button>
+        <div id="dynamicPanel" class="dynamic-panel">Panel dinámico: aquí se pueden cargar resultados o ejemplos interactivos.</div>
+
+        <p>Más texto de ejemplo: JavaScript permite manipular el DOM, realizar peticiones con fetch y crear aplicaciones completas del lado del cliente.</p>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <p>© 2025 Guía HTML, CSS y JavaScript — Hecho para práctica y enseñanza.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
